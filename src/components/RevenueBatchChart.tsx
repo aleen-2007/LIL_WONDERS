@@ -26,6 +26,7 @@ const data: BatchPoint[] = [
 
 const RevenueBatchChart = () => {
   return (
+
     <section className="w-full min-w-0 rounded-2xl bg-white border border-black/10 p-4 sm:p-6">
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 sm:gap-4 mb-5 sm:mb-6">
         <div className="min-w-0">
@@ -33,9 +34,20 @@ const RevenueBatchChart = () => {
             Kiln Cadence &amp; Inflows
           </p>
           <h2 className="text-lg sm:text-2xl font-serif text-black mt-1 leading-snug">
+
+    <div className="rounded-2xl bg-white border border-black/10 p-6">
+      
+      <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
+        <div>
+          <p className="text-[11px] font-semibold tracking-wider uppercase text-black/50">
+            Kiln Cadence &amp; Inflows
+          </p>
+          <h2 className="text-2xl font-serif text-black mt-1">
+
             Studio Revenue vs. Batch Output
           </h2>
         </div>
+
 
         <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs text-black/70 shrink-0">
           <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
@@ -45,15 +57,34 @@ const RevenueBatchChart = () => {
           <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
             <span className="h-2.5 w-2.5 rounded-full bg-[#d6c7b8] shrink-0" />
             <span>Pieces Fired</span>
+
+        <div className="flex items-center gap-4 text-xs text-black/70">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#9a4a2a]" />
+            Revenue ($)
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#d6c7b8]" />
+            Pieces Fired
+
           </span>
         </div>
       </div>
+
 
       <div className="h-52 sm:h-64 w-full min-w-0">
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart
             data={data}
             margin={{ top: 12, right: 8, left: -16, bottom: 0 }}
+
+      
+      <div className="h-64 w-full">
+        <ResponsiveContainer width="100%" height="100%">
+          <ComposedChart
+            data={data}
+            margin={{ top: 12, right: 12, left: -12, bottom: 0 }}
+
           >
             <CartesianGrid
               vertical={false}
@@ -65,14 +96,21 @@ const RevenueBatchChart = () => {
               dataKey="month"
               axisLine={false}
               tickLine={false}
+
               interval="preserveStartEnd"
               tick={{ fill: "#6b625b", fontSize: 11 }}
+
+              tick={{ fill: "#6b625b", fontSize: 12 }}
+
             />
 
             <YAxis
               axisLine={false}
               tickLine={false}
+
               width={48}
+
+
               tick={{ fill: "#6b625b", fontSize: 11 }}
               tickFormatter={(value: number) =>
                 value === 0 ? "$0" : `$${Math.round(value / 1000)}k`
@@ -80,6 +118,7 @@ const RevenueBatchChart = () => {
             />
 
             <Tooltip
+
               formatter={(value, name) => {
                 const rawValue = Array.isArray(value) ? value[0] : value;
                 const numericValue =
@@ -100,6 +139,14 @@ const RevenueBatchChart = () => {
 
                 return [formattedValue, formattedLabel];
               }}
+
+              formatter={(value: number, name: string) => [
+                name === "piecesFired"
+                  ? `${value.toLocaleString()} pieces`
+                  : `$${value.toLocaleString()}`,
+                name === "piecesFired" ? "Pieces Fired" : "Revenue ($)",
+              ]}
+
               contentStyle={{
                 backgroundColor: "#2f241d",
                 border: "none",
@@ -111,12 +158,21 @@ const RevenueBatchChart = () => {
               labelStyle={{ color: "#e5d9ce", marginBottom: "4px" }}
             />
 
+
+
             <Bar
               dataKey="piecesFired"
               fill="#d6c7b8"
               radius={[4, 4, 0, 0]}
+
               barSize={20}
             />
+
+
+              barSize={26}
+            />
+
+            
 
             <Line
               type="monotone"
@@ -131,6 +187,7 @@ const RevenueBatchChart = () => {
         </ResponsiveContainer>
       </div>
 
+
       <div className="mt-4 sm:mt-5 pt-3.5 sm:pt-4 border-t border-black/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-3 text-xs text-black/65">
         <span className="font-medium text-black/80 shrink-0">Batch Share:</span>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
@@ -144,3 +201,18 @@ const RevenueBatchChart = () => {
 };
 
 export default RevenueBatchChart;
+
+      <div className="mt-5 pt-4 border-t border-black/10 flex flex-wrap items-center justify-between gap-3 text-xs text-black/65">
+        <span className="font-medium text-black/80">Batch Share:</span>
+        <div className="flex flex-wrap items-center gap-4">
+          <span>Oaxacan Black Clay 64%</span>
+          <span>Stoneware Amphora 22%</span>
+          <span>Botanical Sets 14%</span>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default RevenueBatchChart;
+
