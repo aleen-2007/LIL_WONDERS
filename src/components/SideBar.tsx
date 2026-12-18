@@ -5,12 +5,12 @@ const workspaceItems = [
   { label: "Overview & Stats", path: "/overview" },
   { label: "Products & Shop", path: "/shop" },
   { label: "Add Handcrafted Creation", path: "/add-product" },
-  { label: "Payouts & Studio Earnings", path: "/earnings" },
+  { label: "Cart", path: "/cart" },
 ];
 
 const platformItems = [
   { label: "Platform Governance", path: "/admin-dashboard" },
-  { label: "Craftique Storefront", path: "/" },
+  { label: "Home", path: "/" },
 ];
 
 interface SideBarProps {

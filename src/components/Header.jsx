@@ -6,7 +6,6 @@ import "../css/header-responsive.css";
 function Header() {
   const { user, logout } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
-
   const displayName =
     user?.displayName?.trim() ||
     user?.name?.trim() ||
