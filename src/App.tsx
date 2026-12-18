@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useState} from "react";
 import { Routes, Route } from "react-router-dom";
 
 // Context & Route Protection
@@ -17,7 +17,7 @@ import Cart from "./pages/Cart";
 import Checkout from "./pages/Checkout";
 
 // Aleen's Components & Dashboard Pages
-import Header from "./components/Header";
+
 import AsaHeader from "./components/AsaHeader.js";
 import SideBar from "./components/SideBar";
 import AddProductPage from "./containers/Add_product_page";
