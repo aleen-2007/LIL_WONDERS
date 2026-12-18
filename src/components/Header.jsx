@@ -69,12 +69,13 @@ function Header() {
 
         {menuOpen && (
           <nav className="mobile-nav">
-            <Link to="/" onClick={closeMenu}>Home</Link>
-            <Link to="/shop" onClick={closeMenu}>Shop</Link>
-            <a href="/#collections" onClick={closeMenu}>Collections</a>
-            <a href="/#artisans" onClick={closeMenu}>Artisans</a>
-            <a href="/#about" onClick={closeMenu}>About Us</a>
-            <a href="/#journal" onClick={closeMenu}>Journal</a>
+          <Link className="active" to="/" onClick={closeMenu}>Home</Link>
+          <Link to="/shop" onClick={closeMenu}>Shop</Link>
+          <Link to="/cart" onClick={closeMenu}>Cart</Link>
+          <Link to="/checkout">Checkout</Link>
+          <Link to="/overview" onClick={closeMenu}>Seller Dashboard</Link>
+          <Link to="/admin-dashboard" onClick={closeMenu}>Admin Dashboard</Link>
+          <Link to="/add-product" onClick={closeMenu}>Add new creation</Link>
 
             {user ? (
               <>
