@@ -1,10 +1,9 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
-import "../productdetails.css";
-
+import "../css/productdetails.css";
+import { Link, useNavigate } from "react-router-dom";
 const productCatalog = {
   1: {
     name: "Wabi-Sabi Terracotta Vase",
@@ -133,6 +132,7 @@ const reviews = [
 ];
 
 function ProductDetails() {
+  const navigate = useNavigate();
   const params = new URLSearchParams(window.location.search);
 
   const productId = Number(params.get("id") || 1);
@@ -173,10 +173,13 @@ function ProductDetails() {
     );
   }
 
-  function addToCart() {
-    setAddedToCart(true);
-  }
-
+  // function addToCart() {
+  //   setAddedToCart(true);
+  // }
+function addToCart() {
+  setAddedToCart(true);
+  navigate("/login");
+}
   const relatedProducts = Object.entries(productCatalog)
     .filter(([id]) => Number(id) !== productId)
     .slice(0, 4);

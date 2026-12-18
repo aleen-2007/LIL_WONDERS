@@ -1,6 +1,6 @@
 
 
-         const reviews = [
+  const reviews = [
   {
     quote: "The unboxing felt like a quiet meditation.",
     text: "The amphora vase arrived wrapped in pressed wildflower paper with a signed handwritten note from Sofia. The weight and raw tactile feel of the clay completely transform our entryway table.",
