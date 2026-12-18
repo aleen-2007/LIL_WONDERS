@@ -1,18 +1,21 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
 import { auth } from "../firebase";
 import "../css/pages.css";
 
 function Register() {
+    const navigate = useNavigate();
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
     const [message, setMessage] = useState("");
+    const [submitting, setSubmitting] = useState(false);
 
     async function handleRegister(e) {
         e.preventDefault();
+        setMessage("");
 
         if (password !== confirmPassword) {
             setMessage("Passwords do not match.");
@@ -24,20 +27,23 @@ function Register() {
             return;
         }
 
+        setSubmitting(true);
         try {
             const userCredential = await createUserWithEmailAndPassword(
                 auth,
-                email,
+                email.trim(),
                 password
             );
 
             await updateProfile(userCredential.user, {
-                displayName: name
+                displayName: name.trim(),
             });
 
-            setMessage("Your account was created successfully!");
+            navigate("/cart", { replace: true });
         } catch (error) {
-            setMessage(error.message);
+            setMessage(error.message || "Could not create account.");
+        } finally {
+            setSubmitting(false);
         }
     }
 
@@ -45,7 +51,7 @@ function Register() {
         <div className="login-container register-container">
             <p>JOIN OUR COMMUNITY</p>
             <h1>Create Account</h1>
-            <p>Become part of the Craftique</p>
+            <p>Become part of Little Wonders</p>
 
             <form onSubmit={handleRegister}>
                 <label>Full Name</label>
@@ -84,7 +90,9 @@ function Register() {
                     required
                 />
 
-                <button type="submit">Create Account</button>
+                <button type="submit" disabled={submitting}>
+                    {submitting ? "Creating Account..." : "Create Account"}
+                </button>
             </form>
 
             {message !== "" && <p>{message}</p>}

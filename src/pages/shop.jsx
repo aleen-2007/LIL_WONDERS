@@ -1,12 +1,14 @@
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
 import useProducts from "../hooks/useProducts.js";
-import "../shop.css";
+import "../css/shop.css";
 
 function Shop() {
+  const navigate = useNavigate();
   // Get products from Custom Hook
   const { products, loading, error } = useProducts();
 
@@ -392,7 +394,13 @@ function Shop() {
                           {product.category}
                         </p>
 
-                        <h3>{product.name}</h3>
+                        {/* <h3>{product.name}</h3> */}
+                        <h3
+  style={{ cursor: "pointer" }}
+  onClick={() => navigate(getProductDetailsLink(product))}
+>
+  {product.name}
+</h3>
 
                         <p className="shop-product-maker">
                           By {product.maker}
@@ -405,7 +413,7 @@ function Shop() {
                         <div className="shop-product-bottom">
                           <span>${product.price}</span>
 
-                          <button
+                          {/* <button
                             type="button"
                             onClick={() =>
                               setMessage(
@@ -414,7 +422,13 @@ function Shop() {
                             }
                           >
                             Quick Add
-                          </button>
+                          </button> */}
+                          <button
+  type="button"
+  onClick={() => navigate("/login")}
+>
+  Quick Add
+</button>
                         </div>
                       </div>
                     </div>

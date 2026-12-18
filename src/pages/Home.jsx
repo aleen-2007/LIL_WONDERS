@@ -9,7 +9,7 @@ import Testimonials from "../components/Testimonials.jsx";
 import Gallery from "../components/Gallery.jsx";
 import Footer from "../components/Footer.jsx";
 
-import "../home.css";
+import "../css/home.css";
 
 function Home() {
   return (

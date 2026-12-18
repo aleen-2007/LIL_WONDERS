@@ -1,84 +1,46 @@
+import { createContext, useContext, useEffect, useState } from "react";
+import {
+  onAuthStateChanged,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  updateProfile,
+} from "firebase/auth";
+import { auth } from "../firebase";
 
-import { createContext, useContext, useState } from "react";
-
-const AuthContext = createContext();
+const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(() => {
-    try {
-      const savedUser = localStorage.getItem("craftiqueUser");
-      return savedUser ? JSON.parse(savedUser) : null;
-    } catch {
-      return null;
-    }
-  });
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-  function getUsers() {
-    try {
-      return JSON.parse(localStorage.getItem("craftiqueUsers") || "[]");
-    } catch {
-      return [];
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+      setLoading(false);
+    });
+    return unsubscribe;
+  }, []);
+
+  async function register(name, email, password) {
+    const cred = await createUserWithEmailAndPassword(auth, email.trim(), password);
+    if (name?.trim()) {
+      await updateProfile(cred.user, { displayName: name.trim() });
     }
+    return cred.user;
   }
 
-  function register(name, email, password) {
-    const users = getUsers();
-
-    const cleanEmail = email.trim().toLowerCase();
-
-    const existingUser = users.find(
-      (item) => item.email === cleanEmail
-    );
-
-    if (existingUser) {
-      return "This email is already registered.";
-    }
-
-    const newUser = {
-      id: Date.now(),
-      name: name.trim(),
-      email: cleanEmail,
-      password,
-    };
-
-    users.push(newUser);
-
-    localStorage.setItem("craftiqueUsers", JSON.stringify(users));
-    localStorage.setItem("craftiqueUser", JSON.stringify(newUser));
-
-    setUser(newUser);
-
-    return "";
+  async function login(email, password) {
+    const cred = await signInWithEmailAndPassword(auth, email.trim(), password);
+    return cred.user;
   }
 
-  function login(email, password) {
-    const users = getUsers();
-
-    const cleanEmail = email.trim().toLowerCase();
-
-    const foundUser = users.find(
-      (item) =>
-        item.email.trim().toLowerCase() === cleanEmail &&
-        item.password === password
-    );
-
-    if (!foundUser) {
-      return "Incorrect email or password. Please create an account first.";
-    }
-
-    localStorage.setItem("craftiqueUser", JSON.stringify(foundUser));
-    setUser(foundUser);
-
-    return "";
-  }
-
-  function logout() {
-    localStorage.removeItem("craftiqueUser");
-    setUser(null);
+  async function logout() {
+    await signOut(auth);
   }
 
   return (
-    <AuthContext.Provider value={{ user, register, login, logout }}>
+    <AuthContext.Provider value={{ user, loading, register, login, logout }}>
       {children}
     </AuthContext.Provider>
   );
