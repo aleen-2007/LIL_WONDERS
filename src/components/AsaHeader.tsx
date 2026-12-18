@@ -16,8 +16,7 @@ const AsaHeader = ({ onMenuClick, isMenuOpen = false }: HeaderProps) => {
     close: closeNotifications,
   } = useToggle(false);
   const navigate = useNavigate();
-  const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
-  const userName = localStorage.getItem("userName") || "Master Potter";
+
 
   return (
     <header className="bg-neutral/95 backdrop-blur-xs border-b border-black/5 flex items-center justify-between gap-2 z-50 h-14 sm:h-16 px-3 sm:px-6 font-bold fixed top-0 left-0 right-0 w-full">
@@ -93,32 +92,6 @@ const AsaHeader = ({ onMenuClick, isMenuOpen = false }: HeaderProps) => {
           <span className="font-body hidden sm:inline">New Creation</span>
           <span className="font-body sm:hidden">New</span>
         </button>
-
-        <div className="shrink-0">
-          {isLoggedIn ? (
-            <button
-              type="button"
-              className="flex items-center gap-2 rounded-2xl text-xs border border-gray-300 px-2 sm:px-3 py-1 transition duration-150 hover:border-primary whitespace-nowrap cursor-pointer"
-            >
-              <img
-                src="images/cat.JPG"
-                alt={userName}
-                className="size-6 rounded-full object-cover shrink-0"
-              />
-              <span className="hidden sm:inline font-body text-primary max-w-28 truncate">
-                {userName}
-              </span>
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => navigate("/login")}
-              className="flex items-center rounded-2xl text-xs border-2 border-primary text-primary px-2.5 sm:px-4 py-1 font-body transition duration-150 hover:bg-primary hover:text-neutral cursor-pointer whitespace-nowrap"
-            >
-              Login
-            </button>
-          )}
-        </div>
       </div>
     </header>
   );
