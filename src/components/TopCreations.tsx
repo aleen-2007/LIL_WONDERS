@@ -14,7 +14,7 @@ interface CreationItem {
 }
 
 const TopCreations = () => {
-  const [_isLoading, setIsLoading] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
   const [creations, setCreations] = useState<CreationItem[]>([]);
 
   useEffect(() => {
@@ -33,6 +33,14 @@ const TopCreations = () => {
 
     fetchCreations();
   }, []);
+
+  if (isLoading) {
+    return (
+      <div className="w-full p-6 sm:p-8 min-h-[25vh] flex items-center justify-center">
+        <p className="text-lg sm:text-2xl font-bold text-darkText">Loading...</p>
+      </div>
+    );
+  }
 
   return (
     <section className="flex flex-col mt-8 sm:mt-10 mx-4 sm:mx-6 min-w-0">

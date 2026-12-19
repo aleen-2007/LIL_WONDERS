@@ -5,7 +5,7 @@ import {
   GripVertical,
   Video,
 } from "lucide-react";
-import { useState, useEffect, type ChangeEvent } from "react";
+import { useState, useEffect } from "react";
 
 interface ProductMediaItem {
   id: string | number;
@@ -16,7 +16,7 @@ interface ProductMediaItem {
 }
 
 function MediaSection() {
-  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [products, setProducts] = useState<ProductMediaItem[]>([]);
 
   useEffect(() => {
@@ -36,24 +36,6 @@ function MediaSection() {
 
     fetchProducts();
   }, []);
-
-  const handleImageUpload = (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      const url = URL.createObjectURL(file);
-      setProducts((prev) => [
-        ...prev,
-        {
-          id: `${file.name}-${Date.now()}`,
-          name: file.name,
-          image: url,
-          price: "Custom",
-          description: "Uploaded from device",
-        },
-      ]);
-    }
-    e.target.value = "";
-  };
 
   if (isLoading) {
     return (
@@ -110,7 +92,23 @@ function MediaSection() {
           id="uploading"
           type="file"
           accept="image/*"
-          onChange={handleImageUpload}
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+
+            const url = URL.createObjectURL(file);
+            setProducts((prev) => [
+              ...prev,
+              {
+                id: `${file.name}-${Date.now()}`,
+                name: file.name,
+                image: url,
+                price: "Custom",
+                description: "Uploaded from device",
+              },
+            ]);
+            e.target.value = "";
+          }}
           className="hidden"
         />
       </div>

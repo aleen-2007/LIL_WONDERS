@@ -357,12 +357,6 @@ function SpecsAndPricingSection({ values, handleChange, onDiscard }: any) {
                 id="In-Stock-Quantity"
                 type="text"
                 value={count}
-                onChange={(e) => {
-                  const parsed = Number(e.target.value);
-                  if (!Number.isNaN(parsed) && parsed >= 0) {
-                    setCount(parsed);
-                  }
-                }}
                 className="font-semibold text-darkText text-sm p-2.5 bg-greish/70 min-w-0 w-full text-center outline-none"
               />
               <button
@@ -403,7 +397,7 @@ function SpecsAndPricingSection({ values, handleChange, onDiscard }: any) {
         <button
           type="button"
           onClick={() => {
-            onDiscard?.();
+            onDiscard();
             setCount(12);
             setMaterials([...rawMaterials]);
           }}

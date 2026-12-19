@@ -54,7 +54,7 @@ function App() {
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
 
-            {/* Protected Storefront & Checkout Routes */}
+            {/*Storefront & Checkout Routes */}
             <Route
               path="/shop"
               element={<Shop />}

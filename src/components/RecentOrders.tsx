@@ -16,6 +16,13 @@ interface OrderItem {
   actionLabel?: string;
 }
 
+const STATUS_FILTERS = [
+  "Packaging Needed",
+  "Kiln Curing",
+  "Dispatched (In Transit)",
+  "Delivered & Reviewed",
+];
+
 const RecentOrders = () => {
   const [orders, setOrders] = useState<OrderItem[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -44,10 +51,6 @@ const RecentOrders = () => {
       </div>
     );
   }
-
-  const uniqueStatuses = Array.from(
-    new Set(orders.map((order) => order.status).filter(Boolean))
-  );
 
   const filteredOrders =
     active === "All"
@@ -91,7 +94,7 @@ const RecentOrders = () => {
             All
           </button>
 
-          {uniqueStatuses.map((status) => (
+          {STATUS_FILTERS.map((status) => (
             <button
               key={status}
               type="button"

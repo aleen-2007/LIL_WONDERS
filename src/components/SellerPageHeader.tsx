@@ -5,21 +5,11 @@ import { useAuth } from "../context/AuthContext.jsx";
 
 const SellerPageHeader = () => {
   const navigate = useNavigate();
-  const { user } =
-    (useAuth() as unknown as {
-      user?: {
-        displayName?: string | null;
-        name?: string | null;
-        email?: string | null;
-      } | null;
-    }) ?? {};
-  const [isActive, setIsActive] = useState<string>("moon");
+  const { user } = useAuth() as any;
+  const [isActive, setIsActive] = useState("moon");
 
   const displayName =
-    user?.displayName?.trim() ||
-    user?.name?.trim() ||
-    user?.email?.split("@")[0] ||
-    "Atelier Member";
+    user?.displayName || user?.email?.split("@")[0] || "Atelier Member";
 
   return (
     <header className="w-full min-w-0 px-4 sm:px-6 pt-4 sm:pt-5">
